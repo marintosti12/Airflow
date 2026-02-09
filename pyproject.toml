@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "checkitai-acquisition"
+version = "0.1.0"
+description = "Pipeline d'acquisition multimodale (texte+image) pour CheckIt.AI"
+authors = ["Vous <you@example.com>"]
+readme = "README.md"
+packages = [{ include = "checkitai_acquisition", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+requests = "^2.32.0"
+feedparser = "^6.0.11"
+beautifulsoup4 = "^4.12.3"
+lxml = "^5.2.2"
+praw = "^7.8.1"
+python-dotenv = "^1.0.1"
+python-dateutil = "^2.9.0.post0"
+
+
+[tool.poetry.scripts]
+extract-rss = "checkitai_acquisition.sources.rss:main"
+extract-reddit = "checkitai_acquisition.sources.reddit:main"
+extract-newsapi = "checkitai_acquisition.sources.newsapi:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
