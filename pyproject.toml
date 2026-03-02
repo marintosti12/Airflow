@@ -12,15 +12,17 @@ requests = "^2.32.0"
 feedparser = "^6.0.11"
 beautifulsoup4 = "^4.12.3"
 lxml = "^5.2.2"
-praw = "^7.8.1"
 python-dotenv = "^1.0.1"
-python-dateutil = "^2.9.0.post0"
+streamlit = "^1.54.0"
+matplotlib = "^3.10.8"
 
 
 [tool.poetry.scripts]
-extract-rss = "checkitai_acquisition.sources.rss:main"
-extract-reddit = "checkitai_acquisition.sources.reddit:main"
-extract-newsapi = "checkitai_acquisition.sources.newsapi:main"
+extract-rss = "src.checkitai_acquisition.sources.rss:main"
+extract-newsdata = "src.checkitai_acquisition.sources.newsdata:main"
+extract-fakenewsnet = "src.checkitai_acquisition.sources.fakenewsnet:main"
+extract-politifact = "src.checkitai_acquisition.sources.politifact:main"
+extract-snopes = "src.checkitai_acquisition.sources.snopes:main"
 
 [build-system]
 requires = ["poetry-core"]

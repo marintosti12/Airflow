@@ -73,6 +73,8 @@ x-airflow-common: &airflow-common
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
+
+    - ..:/opt/airflow/project # ✅ AJOUTE ÇA (racine repo avec pyproject.toml)
     - ../src:/opt/airflow/src
     - ../data:/opt/airflow/data
     - ../.env:/opt/airflow/.env:ro

@@ -1,5 +1,5 @@
 from __future__ import annotations
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from typing import Any, Dict, Optional
 
 
@@ -8,18 +8,15 @@ class Post:
     id: str
     source: str
     url: str
-    source_domain: str
-    published_at: Optional[str]
-    title: str
-    text: str
-    image_url: str
+    source_domain: str = ""
+    published_at: Optional[str] = None
+    title: Optional[str] = None
+    text: Optional[str] = None
+    image_url: Optional[str] = None
     image_path: Optional[str] = None
     language: Optional[str] = None
     label: Optional[str] = None
-    metadata: Dict[str, Any] = None
+    metadata: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
-        d = asdict(self)
-        if d["metadata"] is None:
-            d["metadata"] = {}
-        return d
+        return asdict(self)
